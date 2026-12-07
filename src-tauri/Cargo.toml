@@ -3,6 +3,8 @@ name = "screentime"
 version = "1.0.0"
 description = "Screen time tracker for Windows"
 authors = ["liyi"]
+license = "MIT"
+repository = "https://github.com/lyPersonalGit/ScreenTime"
 edition = "2021"
 rust-version = "1.77"
 
