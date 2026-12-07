@@ -1,0 +1,13 @@
+{
+  "name": "screentime",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Screen time tracker (Tauri 2)",
+  "scripts": {
+    "dev": "tauri dev",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.13.0"
+  }
+}

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="heroTitle heroDesc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <title id="heroTitle">屏幕使用时间 ScreenTime</title>
+  <desc id="heroDesc">Windows 本地屏幕使用时间工具：记录前台与后台应用时长、打开次数和通知来源，数据只留在本机。</desc>
+
+  <rect width="1200" height="360" rx="28" fill="#F5F5FA"/>
+  <rect x="0.5" y="0.5" width="1199" height="359" rx="27.5" fill="none" stroke="#E6E6EE"/>
+
+  <g id="brand">
+    <rect x="64" y="52" width="38" height="38" rx="11" fill="#5856D6"/>
+    <circle cx="83" cy="73" r="10" fill="none" stroke="#FFFFFF" stroke-width="2.6"/>
+    <path d="M83 67 V73 L87 76" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M79 59 H87" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+    <rect x="114" y="54" width="272" height="34" rx="17" fill="#ECECFB"/>
+    <text x="132" y="76" font-size="15" font-weight="600" letter-spacing="1.2" fill="#5856D6">WINDOWS 10/11 · 本地优先</text>
+  </g>
+
+  <g id="title-block">
+    <text x="64" y="160" font-size="68" font-weight="700" letter-spacing="-1" fill="#1C1C1E">屏幕使用时间</text>
+    <text x="66" y="199" font-size="22" font-weight="500" letter-spacing="1" fill="#6E6E73" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace">ScreenTime</text>
+    <text x="64" y="246" font-size="23" fill="#3A3A3C">把前台、后台和通知，记成一条看得懂的时间轴。</text>
+
+    <g id="meta">
+      <rect x="64" y="282" width="170" height="34" rx="17" fill="#FFFFFF" stroke="#E3E3EA"/>
+      <text x="82" y="304" font-size="15" fill="#6E6E73" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace">Rust + Tauri 2</text>
+      <rect x="246" y="282" width="96" height="34" rx="17" fill="#FFFFFF" stroke="#E3E3EA"/>
+      <text x="264" y="304" font-size="15" fill="#6E6E73" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace">SQLite</text>
+      <rect x="354" y="282" width="86" height="34" rx="17" fill="#FFFFFF" stroke="#E3E3EA"/>
+      <text x="372" y="304" font-size="15" fill="#6E6E73">不联网</text>
+      <text x="64" y="341" font-size="13" fill="#9A9AA0" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace">MIT License · v1.0.0</text>
+    </g>
+  </g>
+
+  <g id="today-card">
+    <rect x="700" y="48" width="436" height="264" rx="24" fill="#FFFFFF" stroke="#E8E8EF"/>
+
+    <text x="728" y="86" font-size="15" fill="#6E6E73">今日使用</text>
+    <text x="728" y="134" font-size="36" font-weight="700" fill="#1C1C1E">7 小时 38 分</text>
+
+    <rect x="1034" y="104" width="74" height="24" rx="12" fill="#E9F9EE"/>
+    <circle cx="1048" cy="116" r="3.4" fill="#34C759"/>
+    <text x="1057" y="121" font-size="12" font-weight="600" fill="#1F8F3A">实时</text>
+
+    <line x1="728" y1="238" x2="1108" y2="238" stroke="#E7E7EF" stroke-width="2" stroke-dasharray="3 6"/>
+
+    <g id="timeline-bars">
+      <rect x="731.9" y="238" width="8" height="0" rx="4" fill="#5856D6"/>
+      <rect x="747.7" y="238" width="8" height="0" rx="4" fill="#5856D6"/>
+      <rect x="763.6" y="238" width="8" height="0" rx="4" fill="#5856D6"/>
+      <rect x="779.4" y="238" width="8" height="0" rx="4" fill="#5856D6"/>
+      <rect x="795.2" y="238" width="8" height="0" rx="4" fill="#5856D6"/>
+      <rect x="811.1" y="238" width="8" height="0" rx="4" fill="#5856D6"/>
+      <rect x="826.9" y="238" width="8" height="0" rx="4" fill="#5856D6"/>
+      <rect x="842.7" y="238" width="8" height="0" rx="4" fill="#5856D6"/>
+      <rect x="858.6" y="238" width="8" height="0" rx="4" fill="#5856D6"/>
+      <rect x="874.4" y="166" width="8" height="72" rx="4" fill="#5856D6"/>
+      <rect x="890.2" y="162" width="8" height="76" rx="4" fill="#5856D6"/>
+      <rect x="906.1" y="164" width="8" height="74" rx="4" fill="#5856D6"/>
+      <rect x="921.9" y="238" width="8" height="0" rx="4" fill="#5856D6"/>
+      <rect x="937.7" y="192" width="8" height="46" rx="4" fill="#5856D6"/>
+      <rect x="953.6" y="160" width="8" height="78" rx="4" fill="#5856D6"/>
+      <rect x="969.4" y="156" width="8" height="82" rx="4" fill="#FF9F0A"/>
+      <rect x="985.2" y="158" width="8" height="80" rx="4" fill="#5856D6"/>
+      <rect x="1001.1" y="162" width="8" height="76" rx="4" fill="#5856D6"/>
+      <rect x="1016.9" y="208" width="8" height="30" rx="4" fill="#5856D6"/>
+      <rect x="1032.7" y="238" width="8" height="0" rx="4" fill="#5856D6"/>
+      <rect x="1048.6" y="238" width="8" height="0" rx="4" fill="#5856D6"/>
+      <rect x="1064.4" y="238" width="8" height="0" rx="4" fill="#5856D6"/>
+      <rect x="1080.2" y="238" width="8" height="0" rx="4" fill="#5856D6"/>
+      <rect x="1096.1" y="238" width="8" height="0" rx="4" fill="#5856D6"/>
+    </g>
+
+    <g fill="#9A9AA0" font-size="12" text-anchor="middle" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace">
+      <text x="728" y="256">00</text>
+      <text x="823" y="256">06</text>
+      <text x="918" y="256">12</text>
+      <text x="1013" y="256">18</text>
+      <text x="1108" y="256">24</text>
+    </g>
+
+    <g font-size="13" fill="#6E6E73">
+      <text x="728" y="290">前台 7h 38m</text>
+      <text x="864" y="290">后台 7h 8m</text>
+      <text x="996" y="290">打开 32 次</text>
+    </g>
+  </g>
+</svg>

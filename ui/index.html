@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>屏幕使用时间</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon"></div>
+      <div>
+        <h1>屏幕使用时间</h1>
+        <p id="statusLine">正在读取本机数据…</p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="pauseBtn" class="chip">暂停采集</button>
+      <button id="autostartBtn" class="chip">开机自启</button>
+      <button id="dataBtn" class="chip">数据目录</button>
+      <button id="quitBtn" class="chip danger">退出</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-main">
+      <div class="hero-label" id="rangeLabel">今日使用</div>
+      <div class="hero-value"><span id="heroValue">0 分钟</span><small id="heroUnit"></small></div>
+      <div class="hero-sub" id="heroSub">—</div>
+    </div>
+    <div class="seg" id="rangeSeg">
+      <button data-range="today" class="active">24 小时</button>
+      <button data-range="week">7 天</button>
+      <button data-range="month">30 天</button>
+    </div>
+  </section>
+
+  <section class="card timeline">
+    <div class="card-head">
+      <h2>时间轴</h2>
+      <div class="muted" id="timelineHint">点击柱子查看该时段，再点一次取消</div>
+    </div>
+    <div class="bars" id="bars"></div>
+    <div class="legend">
+      <span><i style="background:var(--indigo)"></i>前台</span>
+      <span><i style="background:#ff9f0a"></i>已选中</span>
+      <span><i style="background:var(--bg-2)"></i>无使用</span>
+      <span><i style="background:var(--line)"></i>尚未发生</span>
+    </div>
+  </section>
+
+  <section class="metrics" id="metrics"></section>
+
+  <div class="columns">
+    <div class="col-main">
+      <section class="card apps">
+        <div class="card-head">
+          <h2 id="appsTitle">应用</h2>
+          <div class="muted" id="appsHint"></div>
+        </div>
+        <div class="app-list" id="appList"></div>
+      </section>
+    </div>
+
+    <aside class="col-side">
+      <section class="card">
+        <div class="card-head">
+          <h2>系统状态</h2>
+          <div class="muted" id="sysHint">2 秒刷新</div>
+        </div>
+        <div class="rings">
+          <div class="ring-wrap">
+            <div class="ring-box">
+              <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="var(--bg-2)" stroke-width="10"></circle>
+                <circle id="cpuArc" cx="50" cy="50" r="42" fill="none" stroke="var(--indigo)" stroke-width="10"
+                  stroke-linecap="round" stroke-dasharray="0 264" transform="rotate(-90 50 50)"></circle>
+              </svg>
+              <div class="ring-num" id="cpuNum">—</div>
+            </div>
+            <div class="ring-label">CPU</div>
+            <div class="ring-sub" id="cpuSub"></div>
+          </div>
+          <div class="ring-wrap">
+            <div class="ring-box">
+              <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="var(--bg-2)" stroke-width="10"></circle>
+                <circle id="memArc" cx="50" cy="50" r="42" fill="none" stroke="var(--teal)" stroke-width="10"
+                  stroke-linecap="round" stroke-dasharray="0 264" transform="rotate(-90 50 50)"></circle>
+              </svg>
+              <div class="ring-num" id="memNum">—</div>
+            </div>
+            <div class="ring-label">内存</div>
+            <div class="ring-sub" id="memSub"></div>
+          </div>
+        </div>
+        <canvas id="spark" width="600" height="120"></canvas>
+        <div class="sys-foot"><span id="sysLeft">—</span><span id="sysRight">—</span></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>通知来源</h2><div class="muted" id="notifHint"></div></div>
+        <div class="notif-src" id="notifSources"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>建议</h2><div class="muted" id="adviceHint"></div></div>
+        <div id="advice"></div>
+      </section>
+    </aside>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

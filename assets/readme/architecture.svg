@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="archTitle archDesc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <title id="archTitle">ScreenTime 架构：数据留在本机</title>
+  <desc id="archDesc">Win32 采集前台窗口、进程、空闲时间和通知库，写入本机 SQLite，再由 Tauri IPC 提供给 WebView2 面板。全程不联网、不上传。</desc>
+
+  <rect width="1200" height="430" rx="28" fill="#F7F7FB"/>
+  <rect x="0.5" y="0.5" width="1199" height="429" rx="27.5" fill="none" stroke="#E6E6EE"/>
+
+  <g id="header">
+    <text x="64" y="72" font-size="40" font-weight="700" fill="#1C1C1E">它怎么工作</text>
+    <text x="64" y="108" font-size="20" fill="#6E6E73">Win32 采集 → SQLite → WebView2，全程不离开这台电脑。</text>
+
+    <rect x="908" y="48" width="228" height="34" rx="17" fill="#E9F9EE"/>
+    <circle cx="926" cy="65" r="4" fill="#34C759"/>
+    <text x="938" y="70" font-size="13" font-weight="600" letter-spacing="0.6" fill="#1F8F3A" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace">LOCAL ONLY · 无网络请求</text>
+  </g>
+
+  <rect x="52" y="140" width="1096" height="232" rx="20" fill="none" stroke="#D9D9E3" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="1128" y="132" font-size="14" text-anchor="end" fill="#9A9AA0" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace">本机边界</text>
+
+  <g id="windows">
+    <rect x="76" y="164" width="228" height="184" rx="18" fill="#FFFFFF" stroke="#E8E8EF"/>
+    <text x="96" y="196" font-size="21" font-weight="700" fill="#1C1C1E">Windows</text>
+
+    <circle cx="101" cy="225" r="4" fill="#5856D6"/>
+    <text x="113" y="230" font-size="17" fill="#3A3A3C">前台窗口</text>
+
+    <circle cx="101" cy="253" r="4" fill="#5856D6"/>
+    <text x="113" y="258" font-size="17" fill="#3A3A3C">进程与空闲时间</text>
+
+    <circle cx="101" cy="281" r="4" fill="#FF9F0A"/>
+    <text x="113" y="286" font-size="17" fill="#3A3A3C">通知库（只读）</text>
+
+    <text x="96" y="327" font-size="14" fill="#9A9AA0" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace">Win32 API</text>
+  </g>
+
+  <g id="arrow-1" stroke="#B9B7EA" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M310 256 H330"/>
+    <path d="M325 250 L333 256 L325 262"/>
+  </g>
+
+  <g id="collector">
+    <rect x="340" y="164" width="228" height="184" rx="18" fill="#FFFFFF" stroke="#E8E8EF"/>
+    <text x="360" y="196" font-size="21" font-weight="700" fill="#1C1C1E">Rust 采集器</text>
+
+    <circle cx="365" cy="225" r="4" fill="#5856D6"/>
+    <text x="377" y="230" font-size="17" fill="#3A3A3C">1 秒采样</text>
+
+    <circle cx="365" cy="253" r="4" fill="#5856D6"/>
+    <text x="377" y="258" font-size="17" fill="#3A3A3C">按进程名合并</text>
+
+    <circle cx="365" cy="281" r="4" fill="#5856D6"/>
+    <text x="377" y="286" font-size="17" fill="#3A3A3C">离开 5 分钟暂停</text>
+
+    <circle cx="365" cy="309" r="4" fill="#FF9F0A"/>
+    <text x="377" y="314" font-size="17" fill="#3A3A3C">只读通知库</text>
+
+    <text x="360" y="337" font-size="14" fill="#9A9AA0" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace">collector + notifier</text>
+  </g>
+
+  <g id="arrow-2" stroke="#B9B7EA" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M574 256 H594"/>
+    <path d="M589 250 L597 256 L589 262"/>
+  </g>
+
+  <g id="sqlite">
+    <rect x="604" y="164" width="212" height="184" rx="18" fill="#FFFFFF" stroke="#E8E8EF"/>
+    <text x="624" y="196" font-size="21" font-weight="700" fill="#1C1C1E">SQLite</text>
+
+    <text x="624" y="230" font-size="16" fill="#3A3A3C" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace">usage_minute</text>
+    <text x="624" y="256" font-size="16" fill="#3A3A3C" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace">active_minute</text>
+    <text x="624" y="282" font-size="16" fill="#3A3A3C" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace">notifications</text>
+    <text x="624" y="308" font-size="16" fill="#3A3A3C" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace">app_meta</text>
+
+    <text x="624" y="337" font-size="14" fill="#9A9AA0" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace">WAL · 本机文件</text>
+  </g>
+
+  <g id="arrow-3" stroke="#B9B7EA" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M822 256 H842"/>
+    <path d="M837 250 L845 256 L837 262"/>
+  </g>
+
+  <g id="panel">
+    <rect x="852" y="164" width="260" height="184" rx="18" fill="#FFFFFF" stroke="#E8E8EF"/>
+    <text x="872" y="196" font-size="21" font-weight="700" fill="#1C1C1E">WebView2 面板</text>
+
+    <circle cx="877" cy="225" r="4" fill="#5856D6"/>
+    <text x="889" y="230" font-size="17" fill="#3A3A3C">时间轴联动</text>
+
+    <circle cx="877" cy="253" r="4" fill="#5856D6"/>
+    <text x="889" y="258" font-size="17" fill="#3A3A3C">应用明细</text>
+
+    <circle cx="877" cy="281" r="4" fill="#32ADE6"/>
+    <text x="889" y="286" font-size="17" fill="#3A3A3C">系统状态</text>
+
+    <circle cx="877" cy="309" r="4" fill="#34C759"/>
+    <text x="889" y="314" font-size="17" fill="#3A3A3C">本地建议</text>
+
+    <text x="872" y="337" font-size="14" fill="#9A9AA0" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace">Tauri 2 IPC · 5 秒刷新</text>
+  </g>
+
+  <g id="privacy">
+    <rect x="432" y="390" width="336" height="28" rx="14" fill="#FFFFFF" stroke="#E8E8EF"/>
+    <text x="600" y="409" font-size="15" text-anchor="middle" fill="#6E6E73" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace">不上传 · 不联网 · 无遥测 · 无账号</text>
+  </g>
+</svg>
